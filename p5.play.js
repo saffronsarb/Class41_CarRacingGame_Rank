@@ -230,41 +230,39 @@ p5.prototype._ontouchstart = function(e) {
 // getTouchInfo() function below that scales the touch postion with the play
 // space and can return undefined
 p5.prototype._updateNextTouchCoords = function(e) {
+  if (!e || !e.touches) {
+    this._setProperty('touches', []);
+    return;
+  }
+
   var x = this.touchX;
   var y = this.touchY;
-  if (e.type === 'mousedown' || e.type === 'mousemove' ||
-      e.type === 'mouseup' || !e.touches) {
-    x = this.mouseX;
-    y = this.mouseY;
-  } else {
-    if (this._curElement !== null) {
-      var touchInfo = getTouchInfo(this._curElement.elt, e, 0);
-      if (touchInfo) {
-        x = touchInfo.x;
-        y = touchInfo.y;
-      }
 
-      var touches = [];
-      var touchIndex = 0;
-      for (var i = 0; i < e.touches.length; i++) {
-        // Only some touches are valid - only push valid touches into the
-        // array for the `touches` property.
-        touchInfo = getTouchInfo(this._curElement.elt, e, i);
-        if (touchInfo) {
-          touches[touchIndex] = touchInfo;
-          touchIndex++;
-        }
-      }
-      this._setProperty('touches', touches);
+  if (this._curElement !== null) {
+    var touchInfo = getTouchInfo(this._curElement.elt, e, 0);
+
+    if (touchInfo) {
+      x = touchInfo.x;
+      y = touchInfo.y;
     }
+
+    var touches = [];
+    var touchIndex = 0;
+
+    for (var i = 0; i < e.touches.length; i++) {
+      touchInfo = getTouchInfo(this._curElement.elt, e, i);
+
+      if (touchInfo) {
+        touches[touchIndex] = touchInfo;
+        touchIndex++;
+      }
+    }
+
+    this._setProperty('touches', touches);
   }
+
   this._setProperty('touchX', x);
   this._setProperty('touchY', y);
-  if (!this._hasTouchInteracted) {
-    // For first draw, make previous and next equal
-    this._updateTouchCoords();
-    this._setProperty('_hasTouchInteracted', true);
-  }
 };
 
 // NOTE: returns undefined if the position is outside of the valid range

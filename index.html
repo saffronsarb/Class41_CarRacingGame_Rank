@@ -2,39 +2,88 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Multiplayer Game</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.9.0/p5.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.9.0/addons/p5.dom.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.9.0/addons/p5.sound.min.js"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/addons/p5.sound.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/addons/p5.dom.min.js"></script>
+
     <script src="p5.play.js"></script>
+/*
+    
+*/
 
-   <!-- The core Firebase JS SDK is always required and must be listed first -->
-<script src="https://www.gstatic.com/firebasejs/8.2.2/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.2.2/firebase-database.js"></script>
+  // <script> 
+      // Your web app's Firebase configuration
+      /*
+      var firebaseConfig = {
+        apiKey: "AIzaSyDcZuthzhnA3nAvZMSC0bxptXbAxRRxELo",
+        authDomain: "racing-game-b0d9d.firebaseapp.com",
+        databaseURL: "https://racing-game-b0d9d-default-rtdb.firebaseio.com",
+        projectId: "racing-game-b0d9d",
+        storageBucket: "racing-game-b0d9d.appspot.com",
+        messagingSenderId: "38825673906",
+        appId: "1:38825673906:web:569c4acbe36cdc7e1035ab"
+      };
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+      */
+     // Import the functions you need from the SDKs you need
+   /*   src="https://www.gstatic.com/firebasejs/8.7.1/firebase-app.js"
+src="https://www.gstatic.com/firebasejs/8.7.1/firebase-database.js"
 
-<!-- TODO: Add SDKs for Firebase products that you want to use
-     https://firebase.google.com/docs/web/setup#available-libraries -->
+                       // import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyBuE6Sc_SU_Nthuy_0-xbIxmmJbfx3_fSc",
+  authDomain: "car-r-e92bf.firebaseapp.com",
+  databaseURL: "https://car-r-e92bf-default-rtdb.firebaseio.com",
+  projectId: "car-r-e92bf",
+  storageBucket: "car-r-e92bf.firebasestorage.app",
+  messagingSenderId: "880593588704",
+  appId: "1:880593588704:web:82ae72077cfc5bdbaf9b85"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+*/
+    //</script>
+    
+    <script src="https://www.gstatic.com/firebasejs/8.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.7.1/firebase-database.js"></script>
 
 <script>
-  // Your web app's Firebase configuration
-  var firebaseConfig = {
-    apiKey: "AIzaSyByVlJyJh0nBknkeEi2djYrY8dkYX-a1N4",
-    authDomain: "multicar-1.firebaseapp.com",
-    projectId: "multicar-1",
-    storageBucket: "multicar-1.appspot.com",
-    messagingSenderId: "480953478229",
-    appId: "1:480953478229:web:a80ad4ba826690b041f8dc"
-  };
-  // Initialize Firebase
-  firebase.initializeApp(firebaseConfig);
+ const firebaseConfig = {
+  apiKey: "AIzaSyBuE6Sc_SU_Nthuy_0-xbIxmmJbfx3_fSc",
+  authDomain: "car-r-e92bf.firebaseapp.com",
+  databaseURL: "https://car-r-e92bf-default-rtdb.firebaseio.com",
+  projectId: "car-r-e92bf",
+  storageBucket: "car-r-e92bf.firebasestorage.app",
+  messagingSenderId: "880593588704",
+  appId: "1:880593588704:web:82ae72077cfc5bdbaf9b85"
+};
+
+//firebase.initializeApp(firebaseConfig);
 </script>
 
-    <script src="js/Player.js"></script>
-    <script src="js/Form.js"></script>
-    <script src="js/Game.js"></script>
+<script>
+firebase.initializeApp(firebaseConfig);
+
+console.log("Firebase connected");
+console.log(firebase);
+</script>
+
+
+  <script src="js/Player.js"></script>
+<script src="js/Form.js"></script>
+<script src="js/Game.js"></script>
+<script src="sketch.js"></script>
     <link rel="stylesheet" type="text/css" href="style.css"/>
   </head>
   <body>
-    <script src="sketch.js"></script>
+  // 
   </body>
 </html>
